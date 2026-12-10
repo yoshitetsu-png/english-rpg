@@ -12,7 +12,7 @@ const heroFor = l => HEROES.filter(h => h[0] <= l).pop()[1];
 let words = [], quiz = [], qi = 0, score = 0;
 
 async function init() {
-  const [w, t] = await Promise.all(['data/words.json', 'data/titles.json'].map(u => fetch(u).then(r => r.json())));
+  const [w, t] = await Promise.all(['words.json', 'titles.json'].map(u => fetch(u).then(r => r.json())));
   words = w; setTitles(t);
   on('levelup', showLevelUp);
   on('exp', ({ gain, bonus }) => floatText($('#quiz-stage'), `+${gain} EXP${bonus ? ' 連続ボーナス!' : ''}`));
