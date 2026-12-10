@@ -1,0 +1,9 @@
+[
+  { "level": 1,  "title": "見習い旅人" },
+  { "level": 3,  "title": "駆け出し冒険者" },
+  { "level": 5,  "title": "港町の通訳" },
+  { "level": 8,  "title": "隊商の交渉人" },
+  { "level": 12, "title": "王都の書記官" },
+  { "level": 16, "title": "宮廷通訳" },
+  { "level": 20, "title": "大使" }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "w001",
+    "en": "apologize",
+    "ja": "謝る",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w002",
+    "en": "borrow",
+    "ja": "借りる",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w003",
+    "en": "recommend",
+    "ja": "勧める",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w004",
+    "en": "exhausted",
+    "ja": "へとへとの",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w005",
+    "en": "convenient",
+    "ja": "便利な",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w006",
+    "en": "get along with",
+    "ja": "〜と仲良くやる",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w007",
+    "en": "look forward to",
+    "ja": "〜を楽しみにする",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w008",
+    "en": "run out of",
+    "ja": "〜を切らす",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w009",
+    "en": "reservation",
+    "ja": "予約",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w010",
+    "en": "departure",
+    "ja": "出発",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w011",
+    "en": "luggage",
+    "ja": "手荷物",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w012",
+    "en": "souvenir",
+    "ja": "お土産",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w013",
+    "en": "itinerary",
+    "ja": "旅程",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w014",
+    "en": "check out",
+    "ja": "チェックアウトする",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w015",
+    "en": "transfer",
+    "ja": "乗り換える",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w016",
+    "en": "refund",
+    "ja": "払い戻し",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w017",
+    "en": "negotiate",
+    "ja": "交渉する",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w018",
+    "en": "deadline",
+    "ja": "締め切り",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w019",
+    "en": "estimate",
+    "ja": "見積もり",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w020",
+    "en": "contract",
+    "ja": "契約",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w021",
+    "en": "reduce costs",
+    "ja": "コストを削減する",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w022",
+    "en": "follow up",
+    "ja": "追って連絡する",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w023",
+    "en": "in charge of",
+    "ja": "〜を担当して",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w024",
+    "en": "supplier",
+    "ja": "仕入れ先",
+    "category": "business",
+    "level": 1
+  }
+]
