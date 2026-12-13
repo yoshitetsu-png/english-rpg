@@ -34,3 +34,14 @@ h1{font-size:2rem}h2{font-size:1.3rem}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tabs .btn{padding:6px}.tabs .btn.on{background:linear-gradient(#ffe38a,#d9a62e);color:#2a1d00}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.hb{display:flex;align-items:center;justify-content:center;gap:6px}
+.hb .col{display:flex;flex-direction:column;gap:8px}
+.bd{width:40px;height:40px;border-radius:50%;border:2px solid var(--c,#3a4f8f);background:#0a1330;display:grid;place-items:center;font-size:1.25rem;position:relative;box-shadow:0 0 8px var(--c,transparent)}
+.bd i{position:absolute;right:-4px;bottom:-4px;font:700 .65rem sans-serif;font-style:normal;background:var(--gold);color:#2a1d00;border-radius:8px;padding:0 4px}
+.hero.r0{filter:drop-shadow(0 0 10px #9fb3d9)}
+.hero.r1{filter:drop-shadow(0 0 16px #4aa8ff)}
+.hero.r2{filter:drop-shadow(0 0 20px #c07bff)}
+.hero.r3{filter:drop-shadow(0 0 26px #ffd24a);animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 36px #ffd24a)}}
+.hb.sp{position:relative}.hb.sp::after{content:"✨";position:absolute;top:4%;right:22%;font-size:1.4rem;animation:fd 1.2s ease-in-out infinite alternate}
+.btn[style*="text-align:left"]{white-space:pre-line}

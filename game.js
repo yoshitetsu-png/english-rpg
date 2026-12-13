@@ -27,10 +27,13 @@ const AREAS = [
 const STG = [];
 AREAS.forEach((a, ai) => a[2].forEach((m, k) => STG.push({ id: ai + '-' + k, ai, k, g: STG.length, boss: k === 2, icon: m[0], name: m[1], cats: a[1] })));
 const RV = { id: 'rv', g: 3, boss: false, icon: '👻', name: '苦手ゴースト', rv: true };
+const IC = { w1: '🗡️', w2: '⚔️', w3: '🪄', w4: '🔥', w5: '🌟', s1: '🛡️', s2: '🛡️', h1: '🎩', h2: '⛑️', b1: '👘', b2: '🥋', b3: '🐉', f1: '🥾', f2: '👟', a1: '💍', a2: '💍', a3: '📿', a4: '⭐' };
+const TIERS = [null, ['易しい', '中学', '英検5級〜2級'], ['普通', '高校', '英検準3級〜準1級'], ['難しい', '大学・社会人', '英検2級〜1級']];
+const DM = [0, 1, 1.2, 1.5];   // 難しいほど報酬アップ
 const TIME = 10000, FAST = 5000, MAXP = 5;
 
 // ===== セーブ =====
-const fresh = () => ({ lv: 1, exp: 0, gold: 0, stone: 0, inv: [{ id: 'w1', p: 0 }, { id: 'b1', p: 0 }], eq: { weapon: 0, body: 1 }, cl: {}, seen: {}, ws: {}, ans: 0, ok: 0 });
+const fresh = () => ({ lv: 1, exp: 0, gold: 0, stone: 0, inv: [{ id: 'w1', p: 0 }, { id: 'b1', p: 0 }], eq: { weapon: 0, body: 1 }, diff: 1, cl: {}, seen: {}, ws: {}, ans: 0, ok: 0 });
 let S = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return Object.assign(fresh(), s); } catch (e) {} return fresh(); })();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -44,10 +47,11 @@ function stats() {
   return t;
 }
 const heroImg = () => S.lv >= 10 ? 'hero3.jpg' : S.lv >= 5 ? 'hero2.jpg' : 'hero1.jpg';
-const rew = st => { const m = st.rv ? .6 : 1; return { exp: Math.round((25 + st.g * 12) * (st.boss ? 2 : 1) * m), gold: Math.round((20 + st.g * 14) * (st.boss ? 2.5 : 1) * m) }; };
+const rew = st => { const m = st.rv ? .6 : 1; return { exp: Math.round((25 + st.g * 12) * (st.boss ? 2 : 1) * m * DM[S.diff]), gold: Math.round((20 + st.g * 14) * (st.boss ? 2.5 : 1) * m * DM[S.diff]) }; };
 const enemyOf = st => { const hp = Math.round((40 + st.g * 45) * (st.boss ? 1.8 : 1)); return { hp, mhp: hp, atk: Math.round((6 + st.g * 3) * (st.boss ? 1.3 : 1)), def: 1 + st.g * 2 }; };
 const rnd = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+const TW = () => WORDS.filter(w => w.diff === S.diff);
 const wstat = w => S.ws[w.id] || { c: 0, w: 0, m: 0 };
 const isWeak = w => { const s = S.ws[w.id]; return s && s.w > 0 && s.m < 3; };
 
@@ -55,7 +59,7 @@ const isWeak = w => { const s = S.ws[w.id]; return s && s.w > 0 && s.m < 3; };
 let WORDS = [], B = null, view = 'title', tab = 'mon', flash = '';
 function startBattle(id) {
   const st = id === 'rv' ? RV : STG.find(s => s.id === id);
-  const pool = WORDS.filter(w => st.rv ? isWeak(w) : st.cats.includes(w.category));
+  const pool = TW().filter(w => !st.rv || isWeak(w));
   if (!pool.length) return;
   let q = []; while (q.length < 60) q = q.concat(shuffle(pool));
   const s = stats();
@@ -64,8 +68,8 @@ function startBattle(id) {
 }
 function nextQ() {
   const w = B.q[B.qi++];
-  const same = WORDS.filter(x => x.id !== w.id && x.category === w.category);
-  const ch = shuffle([w, ...shuffle(same.length >= 3 ? same : WORDS.filter(x => x.id !== w.id)).slice(0, 3)]);
+  const tw = TW(), same = tw.filter(x => x.id !== w.id && x.category === w.category);
+  const ch = shuffle([w, ...shuffle(same.length >= 3 ? same : tw.filter(x => x.id !== w.id)).slice(0, 3)]);
   B.cur = { w, ch }; B.lock = false; B.rev = null; B.t0 = Date.now();
   view = 'battle'; render();
   B.timer = setTimeout(() => answer(-1), TIME);
@@ -123,23 +127,31 @@ const diff = (e, slotKey) => {
   const cur = S.inv[S.eq[slotKey]];
   return ['atk', 'def', 'hp'].map((k, n) => { const d = itemVal(e, k) - itemVal(cur, k); return d ? `<span class="${d > 0 ? 'up' : 'dn'}">${['攻', '防', 'HP'][n]}${d > 0 ? '+' : ''}${d}</span>` : ''; }).join(' ');
 };
+const eqOf = k => S.inv[S.eq[k]];
+const topRar = () => Math.max(-1, ...SLOTS.map(([k]) => { const e = eqOf(k); return e ? IT[e.id].rar : -1; }));
+const totalPlus = () => SLOTS.reduce((n, [k]) => n + (eqOf(k) ? eqOf(k).p : 0), 0);
+const badge = k => { const e = eqOf(k), it = e && IT[e.id]; return `<div class="bd" ${it ? `style="--c:${RCOL[it.rar]}" title="${it.name}"` : ''}>${it ? IC[it.id] + (e.p ? `<i>+${e.p}</i>` : '') : '·'}</div>`; };
+const heroBox = s => `<div class="hb ${totalPlus() >= 5 ? 'sp' : ''}"><div class="col">${['head', 'weapon', 'shield', 'feet'].map(badge).join('')}</div><img class="hero ${s ? 's' : ''} r${topRar()}" src="${heroImg()}" alt="ヒロイン"><div class="col">${['body', 'acc1', 'acc2'].map(badge).join('')}</div></div>`;
+const eqStrip = () => SLOTS.map(([k]) => { const e = eqOf(k); return e ? IC[e.id] : '・'; }).join(' ');
 const eqKey = it => it.slot !== 'acc' ? it.slot : (S.eq.acc1 === undefined || S.eq.acc2 !== undefined ? 'acc1' : 'acc2');
 
 const V = {
   title: () => `<h1>英単語<br>マジカルワールド</h1><img class="hero" src="${heroImg()}" alt="ヒロイン"><p class="msg">英単語を覚えて、ヒロインを強化し、ストーリーをクリアしよう!</p><button class="btn gold" data-a="go:home">▶ はじめる</button>`,
-  home: () => { const s = stats(), n = need(S.lv); return `<h2>ホーム</h2><div class="card"><img class="hero" src="${heroImg()}" alt="ヒロイン">
+  home: () => { const s = stats(), n = need(S.lv); return `<h2>ホーム</h2><div class="card">${heroBox()}
 <div class="row"><b>Lv ${S.lv}</b><span>${S.exp} / ${n} EXP</span></div><div class="bar xp"><i style="width:${S.exp / n * 100}%"></i></div>
 <div class="grid2"><span>❤️ HP ${s.hp}</span><span>⚔️ 攻撃 ${s.atk}</span><span>🛡️ 防御 ${s.def}</span><span>💰 ${S.gold}G</span></div>
 <div class="dim">${SLOTS.map(([k, l]) => `${l}:${slotName(k)}`).join(' / ')}</div></div>
 <button class="btn gold" data-a="go:areas">⚔️ ダンジョンへ進む</button>
-<div class="grid2"><button class="btn" data-a="go:shop">🛒 ショップ</button><button class="btn" data-a="go:equip">🔧 装備・強化</button><button class="btn" data-a="go:status">📊 ステータス</button><button class="btn" data-a="go:dex">📖 図鑑・復習</button></div>`; },
-  status: () => { const s = stats(), b = base(S.lv); return `${hdr('ステータス')}<div class="card"><img class="hero s" src="${heroImg()}" alt="ヒロイン"><div class="grid2">
+<div class="grid2"><button class="btn" data-a="go:shop">🛒 ショップ</button><button class="btn" data-a="go:equip">🔧 装備・強化</button><button class="btn" data-a="go:status">📊 ステータス</button><button class="btn" data-a="go:dex">📖 図鑑・復習</button></div><button class="btn" data-a="go:settings">⚙️ 設定(難易度:${TIERS[S.diff][0]})</button>`; },
+  settings: () => `${hdr('設定')}<div class="card"><b>難易度</b><div class="dim">出題される単語のレベルが変わります。難しいほど報酬が増えます。英検の級は目安です。</div>${[1, 2, 3].map(n => `<button class="btn ${S.diff === n ? 'gold' : ''}" style="margin-top:8px;text-align:left" data-a="diff:${n}">${S.diff === n ? '✅ ' : ''}${TIERS[n][0]}:${TIERS[n][1]}(${TIERS[n][2]})\n<small>${WORDS.filter(w => w.diff === n).length}語 ・ 報酬×${DM[n]}</small></button>`).join('')}</div>
+<div class="card"><b>データ</b><button class="btn" style="margin-top:8px" data-a="reset">最初からやり直す(全データ削除)</button></div>`,
+  status: () => { const s = stats(), b = base(S.lv); return `${hdr('ステータス')}<div class="card">${heroBox(1)}<div class="grid2">
 <span>Lv ${S.lv}</span><span>EXP ${S.exp}/${need(S.lv)}</span><span>HP ${s.hp}</span><span>攻撃力 ${s.atk}</span><span>防御力 ${s.def}</span><span>素早さ ${b.spd}</span><span>魔力 ${b.mag}</span><span>会心率 ${b.crit}%</span></div></div>
 <div class="card"><b>スキル</b>(5コンボごとに発動)${SK.map(k => `<div class="${S.lv >= k[0] ? '' : 'dim'}">${S.lv >= k[0] ? '✅' : '🔒Lv' + k[0]} ${k[1]}${k[2] === 'h' ? ' (HP回復)' : ` (威力×${k[3]})`}</div>`).join('')}</div>
 <div class="card"><b>装備</b>${SLOTS.map(([k, l]) => `<div>${l}:${slotName(k)}</div>`).join('')}</div>`; },
-  areas: () => `${hdr('ダンジョン')}${AREAS.map((a, ai) => `<div class="card"><b>${a[0]}</b><div class="dim">推奨Lv${1 + ai * 3}〜</div>${STG.filter(s => s.ai === ai).map(s => `<button class="btn" style="margin-top:6px" data-a="start:${s.id}" ${unlocked(s) ? '' : 'disabled'}>${unlocked(s) ? '' : '🔒 '}${s.icon} ${s.boss ? '【BOSS】' : ''}${s.name} ・ 推奨Lv${1 + Math.round(s.g * .9)} ${S.cl[s.id] ? `★${S.cl[s.id]}` : ''}</button>`).join('')}</div>`).join('')}`,
+  areas: () => `${hdr('ダンジョン')}${AREAS.map((a, ai) => `<div class="card"><b>${a[0]}</b><div class="dim">推奨Lv${1 + ai * 3}〜 ・ 難易度:${TIERS[S.diff][0]}(${TIERS[S.diff][1]})</div>${STG.filter(s => s.ai === ai).map(s => `<button class="btn" style="margin-top:6px" data-a="start:${s.id}" ${unlocked(s) ? '' : 'disabled'}>${unlocked(s) ? '' : '🔒 '}${s.icon} ${s.boss ? '【BOSS】' : ''}${s.name} ・ 推奨Lv${1 + Math.round(s.g * .9)} ${S.cl[s.id] ? `★${S.cl[s.id]}` : ''}</button>`).join('')}</div>`).join('')}`,
   battle: () => { const q = B.cur, rv = B.rev; return `<div class="row"><span>${B.st.name}</span><span>第${B.qi}問 ・ ${B.combo}コンボ</span></div>
-<div class="card arena"><div><img class="hero s" src="${heroImg()}" alt=""><div class="dim">Lv${S.lv} HP ${B.hp}/${B.mhp}</div><div class="bar hp"><i style="width:${B.hp / B.mhp * 100}%"></i></div></div>
+<div class="card arena"><div><img class="hero s r${topRar()}" src="${heroImg()}" alt=""><div class="dim">${eqStrip()}</div><div class="dim">Lv${S.lv} HP ${B.hp}/${B.mhp}</div><div class="bar hp"><i style="width:${B.hp / B.mhp * 100}%"></i></div></div>
 <div class="foe"><div class="em">${B.st.icon}</div><div class="dim">HP ${B.e.hp}/${B.e.mhp}</div><div class="bar eh"><i style="width:${B.e.hp / B.e.mhp * 100}%"></i></div></div></div>
 ${rv ? '' : '<div class="tm"><i></i></div>'}<div class="msg">${B.msg}</div><div class="card"><div class="word">${q.w.en}</div></div>
 ${q.ch.map((c, i) => `<button class="btn ${rv && c.id === q.w.id ? 'ok' : rv && rv.sel === i ? 'ng' : ''}" data-a="ans:${i}" ${rv ? 'disabled' : ''}>${c.ja}</button>`).join('')}
@@ -148,15 +160,15 @@ ${q.ch.map((c, i) => `<button class="btn ${rv && c.id === q.w.id ? 'ok' : rv && 
 <h2>${r.win ? 'VICTORY!' : '力尽きた…'}</h2><div class="card">${r.win ? `<div>経験値 +${r.exp} / ゴールド +${r.gold}G</div>${r.stone ? `<div>💎 強化石 +${r.stone}</div>` : ''}${r.item ? `<div style="color:${RCOL[r.item.rar]}">🎁 ${r.item.name} を手に入れた!(${RAR[r.item.rar]})</div>` : ''}` : '<div>間違えた単語は「図鑑・復習」で見直せます。装備を整えて再挑戦しよう。</div>'}</div>
 <button class="btn gold" data-a="start:${B.st.id}">もう一度挑戦</button><button class="btn" data-a="go:areas">ダンジョンへ</button><button class="btn" data-a="go:home">ホームへ</button>`; },
   shop: () => `${hdr('ショップ')}<div class="dim">💎 強化石 ${S.stone}</div>${ITEMS.filter(i => i.price > 0).sort((a, b) => a.price - b.price).map(i => { const own = S.inv.some(e => e.id === i.id); return card(i, 0, `<button class="btn sm" style="margin-top:6px" data-a="buy:${i.id}" ${own || S.gold < i.price || S.lv < i.lv ? 'disabled' : ''}>${own ? '購入済み' : S.lv < i.lv ? `Lv${i.lv}で解放` : `${i.price}G で購入`}</button>`); }).join('')}`,
-  equip: () => `${hdr('装備・強化')}${flash ? `<div class="msg">${flash}</div>` : ''}<div class="dim">💎 強化石 ${S.stone} ・ 強化は最大+${MAXP}(成功率100%)</div>
+  equip: () => `${hdr('装備・強化')}${flash ? `<div class="msg">${flash}</div>` : ''}<div class="card">${heroBox(1)}</div><div class="dim">💎 強化石 ${S.stone} ・ 強化は最大+${MAXP}(成功率100%)</div>
 <div class="card">${SLOTS.map(([k, l]) => `<div class="row"><span class="dim">${l}</span><span>${slotName(k)}</span></div>`).join('')}</div>
 ${S.inv.map((e, i) => { const it = IT[e.id], k = eqKey(it), on = Object.values(S.eq).includes(i), g = 60 * (e.p + 1) * (it.rar + 1), st = e.p + 1;
   return card(it, e.p, `<div class="dim">${on ? '装備中' : diff(e, k)}</div><div class="row" style="margin-top:6px"><button class="btn sm" data-a="eq:${i}" ${on || S.lv < it.lv ? 'disabled' : ''}>${on ? '装備中' : '装備'}</button><button class="btn sm" data-a="up:${i}" ${e.p >= MAXP || S.gold < g || S.stone < st ? 'disabled' : ''}>${e.p >= MAXP ? 'MAX' : `強化 ${g}G+💎${st}`}</button></div>`); }).join('')}`,
-  dex: () => { const wk = WORDS.filter(isWeak), acc = S.ans ? Math.round(S.ok / S.ans * 100) : 0;
+  dex: () => { const wk = TW().filter(isWeak), acc = S.ans ? Math.round(S.ok / S.ans * 100) : 0;
     const tabs = `<div class="tabs">${[['mon', 'モンスター'], ['word', '英単語'], ['rev', '復習']].map(t => `<button class="btn ${tab === t[0] ? 'on' : ''}" data-a="tab:${t[0]}">${t[1]}</button>`).join('')}</div>`;
-    const sum = `<div class="card dim">学習記録:回答${S.ans}回 ・ 正答率${acc}% ・ 習得${WORDS.filter(w => wstat(w).m >= 4).length}/${WORDS.length}語</div>`;
+    const sum = `<div class="card dim">学習記録:回答${S.ans}回 ・ 正答率${acc}% ・ 習得${TW().filter(w => wstat(w).m >= 4).length}/${TW().length}語(${TIERS[S.diff][0]})</div>`;
     const body = tab === 'mon' ? STG.map(s => `<div class="card row"><span>${S.seen[s.name] ? s.icon + ' ' + s.name : '？？？'}</span><span class="dim">討伐${S.seen[s.name] || 0}</span></div>`).join('')
-      : tab === 'word' ? WORDS.map(w => { const t = wstat(w); return `<div class="card row"><span><b>${w.en}</b> ${w.ja}</span><span class="dim">${'★'.repeat(t.m)}${'☆'.repeat(5 - t.m)} ${t.c}/${t.w}</span></div>`; }).join('')
+      : tab === 'word' ? TW().map(w => { const t = wstat(w); return `<div class="card row"><span><b>${w.en}</b> ${w.ja}</span><span class="dim">${'★'.repeat(t.m)}${'☆'.repeat(5 - t.m)} ${t.c}/${t.w}</span></div>`; }).join('')
       : `<button class="btn gold" data-a="start:rv" ${wk.length >= 3 ? '' : 'disabled'}>${wk.length >= 3 ? '👻 苦手特訓バトル' : '苦手単語が3つたまると特訓できます'}</button>` + (wk.map(w => `<div class="card row"><span><b>${w.en}</b> ${w.ja}</span><span class="dim">✖${wstat(w).w}</span></div>`).join('') || '<div class="dim">苦手な単語はまだありません</div>');
     return `${hdr('図鑑・復習')}${sum}${tabs}${body}`; },
 };
@@ -168,6 +180,8 @@ const A = {
   start: id => { startBattle(id); },
   ans: i => answer(+i),
   close: () => { B.res.up = null; render(); },
+  diff: n => { S.diff = +n; save(); render(); },
+  reset: () => { if (confirm('レベル・装備・学習記録をすべて消して最初からやり直します。よろしいですか?')) { S = fresh(); save(); view = 'home'; render(); } },
   tab: t => { tab = t; render(); },
   buy: id => { const i = IT[id]; if (S.gold < i.price || S.lv < i.lv || S.inv.some(e => e.id === id)) return; S.gold -= i.price; S.inv.push({ id, p: 0 }); save(); render(); },
   eq: n => { const i = +n, it = IT[S.inv[i].id]; if (S.lv < it.lv) return; S.eq[eqKey(it)] = i; save(); render(); },
