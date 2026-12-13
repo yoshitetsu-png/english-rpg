@@ -3,77 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ことばの冒険</title>
-<meta name="theme-color" content="#1b2440">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<title>英単語マジカルワールド</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <section data-view="home">
-    <h1>ことばの冒険</h1>
-    <img class="hero" alt="主人公の魔法使い">
-    <p class="p-title"></p>
-    <div class="panel">
-      <div class="row"><span class="p-lv"></span><span class="p-exp"></span></div>
-      <div class="bar"><i></i></div>
-    </div>
-    <button class="primary" data-go="stages">クエストに出る</button>
-    <button data-go="status">ステータスを見る</button>
-  </section>
-
-  <section data-view="stages" hidden>
-    <h2>クエスト選択</h2>
-    <div id="stage-list"></div>
-    <button data-go="home">村に戻る</button>
-  </section>
-
-  <section data-view="battle" hidden>
-    <div class="row"><span id="b-stage"></span><span id="b-hearts"></span></div>
-    <div id="battle-stage" class="panel arena">
-      <img id="b-hero" class="avatar" alt="">
-      <div class="foe">
-        <div id="b-enemy" class="enemy"></div>
-        <p id="b-ename"></p>
-        <div class="bar foebar"><i id="b-ehp"></i></div>
-      </div>
-    </div>
-    <div id="timer-wrap" class="timer"><i id="b-timer"></i></div>
-    <div class="row"><span>5秒以内に正解でアンサースキル!</span><span id="streak"></span></div>
-    <div class="panel stage">
-      <p id="q-word"></p>
-      <p id="q-hint"></p>
-    </div>
-    <div id="choices"></div>
-    <button class="quiet" data-go="stages">撤退する</button>
-  </section>
-
-  <section data-view="status" hidden>
-    <h2>ステータス</h2>
-    <img class="hero small" alt="主人公の魔法使い">
-    <div class="panel">
-      <div class="row"><span>レベル</span><span class="p-lv"></span></div>
-      <div class="row"><span>称号</span><span class="p-title"></span></div>
-      <div class="row"><span>経験値</span><span class="p-exp"></span></div>
-      <div class="bar"><i></i></div>
-      <div class="row"><span>正解数</span><span id="s-correct"></span></div>
-      <div class="row"><span>出会った単語</span><span id="s-words"></span></div>
-    </div>
-    <button data-go="home">村に戻る</button>
-    <button class="quiet" data-go="reset">記録を消して最初から</button>
-  </section>
-</main>
-
-<div id="lvup" hidden>
-  <p class="big">LEVEL UP!</p>
-  <img id="lvup-hero" alt="">
-  <p class="evo" hidden>✨ 進化! ✨</p>
-  <p class="lv"></p>
-  <p class="ttl"></p>
-  <p class="tap">タップして続ける</p>
-</div>
-<script type="module" src="main.js"></script>
+<main id="app"></main>
+<script src="game.js"></script>
 </body>
 </html>
