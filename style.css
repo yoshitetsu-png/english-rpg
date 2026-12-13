@@ -40,3 +40,23 @@ button.ng{border-color:var(--ng);background:#4f2533}
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
 @keyframes flash{0%{background:#fff}100%{background:rgba(27,36,64,.92)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{display:block;margin:0 auto;max-height:44vh;max-width:100%;width:auto;object-fit:contain}
+.hero.small{max-height:32vh}
+#lvup-hero{max-height:42vh;max-width:80%;object-fit:contain;margin:8px 0}
+#lvup .evo{color:var(--gold);font-size:1.3rem}
+.arena{position:relative;display:flex;justify-content:space-around;align-items:flex-end;min-height:22vh;gap:8px}
+.avatar{height:22vh;max-width:45%;object-fit:contain}
+.foe{position:relative;display:flex;flex-direction:column;align-items:center;flex:1;gap:4px}
+.enemy{font-size:4rem;line-height:1}
+.foe p{margin:0;font-size:.8rem;color:var(--dim)}
+.foebar{width:100%;margin:0}
+.foebar i{background:var(--ng)}
+.timer{height:8px;background:var(--night);border:2px solid var(--edge)}
+.timer[hidden]{display:none}
+.timer i{display:block;height:100%;width:100%;background:var(--ok)}
+.hit{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.stagebtn{white-space:pre-line;text-align:left}
+.stagebtn:disabled{opacity:.55}
+#stage-list{display:grid;gap:10px}
+.stage{min-height:110px}

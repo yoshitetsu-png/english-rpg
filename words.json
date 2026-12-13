@@ -166,5 +166,341 @@
     "ja": "仕入れ先",
     "category": "business",
     "level": 1
+  },
+  {
+    "id": "w025",
+    "en": "reliable",
+    "ja": "信頼できる",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w026",
+    "en": "schedule",
+    "ja": "予定",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w027",
+    "en": "improve",
+    "ja": "改善する",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w028",
+    "en": "appreciate",
+    "ja": "感謝する",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w029",
+    "en": "manage to",
+    "ja": "なんとか〜する",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w030",
+    "en": "used to",
+    "ja": "以前は〜したものだ",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w031",
+    "en": "figure out",
+    "ja": "理解する",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w032",
+    "en": "take care of",
+    "ja": "〜の世話をする",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w033",
+    "en": "suddenly",
+    "ja": "突然",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w034",
+    "en": "ordinary",
+    "ja": "普通の",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w035",
+    "en": "hesitate",
+    "ja": "ためらう",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w036",
+    "en": "obvious",
+    "ja": "明らかな",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w037",
+    "en": "neighbor",
+    "ja": "隣人",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w038",
+    "en": "remind",
+    "ja": "思い出させる",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w039",
+    "en": "avoid",
+    "ja": "避ける",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w040",
+    "en": "achieve",
+    "ja": "達成する",
+    "category": "daily",
+    "level": 1
+  },
+  {
+    "id": "w041",
+    "en": "boarding pass",
+    "ja": "搭乗券",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w042",
+    "en": "customs",
+    "ja": "税関",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w043",
+    "en": "currency",
+    "ja": "通貨",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w044",
+    "en": "delay",
+    "ja": "遅延",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w045",
+    "en": "passport",
+    "ja": "パスポート",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w046",
+    "en": "accommodation",
+    "ja": "宿泊施設",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w047",
+    "en": "sightseeing",
+    "ja": "観光",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w048",
+    "en": "one-way ticket",
+    "ja": "片道切符",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w049",
+    "en": "round trip",
+    "ja": "往復",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w050",
+    "en": "cancel",
+    "ja": "取り消す",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w051",
+    "en": "vacancy",
+    "ja": "空室",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w052",
+    "en": "destination",
+    "ja": "目的地",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w053",
+    "en": "tip",
+    "ja": "チップ",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w054",
+    "en": "exchange",
+    "ja": "両替する",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w055",
+    "en": "gate",
+    "ja": "搭乗口",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w056",
+    "en": "direction",
+    "ja": "方向",
+    "category": "travel",
+    "level": 1
+  },
+  {
+    "id": "w057",
+    "en": "agenda",
+    "ja": "議題",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w058",
+    "en": "invoice",
+    "ja": "請求書",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w059",
+    "en": "budget",
+    "ja": "予算",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w060",
+    "en": "revenue",
+    "ja": "収益",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w061",
+    "en": "profit",
+    "ja": "利益",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w062",
+    "en": "shipment",
+    "ja": "出荷",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w063",
+    "en": "discount",
+    "ja": "値引き",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w064",
+    "en": "lead time",
+    "ja": "納期(リードタイム)",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w065",
+    "en": "quality",
+    "ja": "品質",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w066",
+    "en": "cost",
+    "ja": "原価",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w067",
+    "en": "proposal",
+    "ja": "提案",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w068",
+    "en": "agreement",
+    "ja": "合意",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w069",
+    "en": "delivery",
+    "ja": "納品",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w070",
+    "en": "competitor",
+    "ja": "競合他社",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w071",
+    "en": "inventory",
+    "ja": "在庫",
+    "category": "business",
+    "level": 1
+  },
+  {
+    "id": "w072",
+    "en": "approve",
+    "ja": "承認する",
+    "category": "business",
+    "level": 1
   }
 ]

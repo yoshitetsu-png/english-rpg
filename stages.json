@@ -1,0 +1,7 @@
+[
+  { "id": "s1", "name": "はじまりの草原", "category": "daily",    "minLevel": 1, "enemy": "🐛", "enemyName": "ワーム",     "boss": "🐗", "bossName": "ボアー" },
+  { "id": "s2", "name": "港町の波止場",   "category": "travel",   "minLevel": 3, "enemy": "🦀", "enemyName": "カニ",       "boss": "🐙", "bossName": "クラーケン" },
+  { "id": "s3", "name": "商人の街道",     "category": "business", "minLevel": 5, "enemy": "🦇", "enemyName": "コウモリ",   "boss": "🐺", "bossName": "ウルフ" },
+  { "id": "s4", "name": "ことばの塔",     "category": "all",      "minLevel": 8, "enemy": "👻", "enemyName": "ゴースト",   "boss": "🐉", "bossName": "ドラゴン" },
+  { "id": "review", "name": "苦手ダンジョン", "category": "review", "minLevel": 1, "enemy": "👾", "enemyName": "にがてモンスター", "boss": "👹", "bossName": "にがてボス" }
+]

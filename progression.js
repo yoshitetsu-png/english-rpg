@@ -32,3 +32,4 @@ function addExp(gain) {
     emit('levelup', { level: state.level, title: titleFor(state.level) });
   }
 }
+on('bonus', ({ exp }) => { addExp(exp); save(); });   // クエストクリア報酬など

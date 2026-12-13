@@ -1,7 +1,7 @@
 // セーブデータ。形式を変えたらVERSIONを上げ、load()で古いデータを変換する
 const KEY = 'eigo-rpg-save';
 const VERSION = 1;
-const fresh = () => ({ version: VERSION, level: 1, exp: 0, totalCorrect: 0, streak: 0, wordStats: {} });
+const fresh = () => ({ version: VERSION, level: 1, exp: 0, totalCorrect: 0, streak: 0, wordStats: {}, cleared: {} });
 
 function load() {
   try {
