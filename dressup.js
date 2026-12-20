@@ -4,12 +4,12 @@
 (function () {
   'use strict';
   const KEY = 'dressup-v1';
-  const CFG = { root: 'assets/' };
+  const CFG = { root: '' };   // 画像はサイトのトップ(index.htmlと同じ場所)に置く
   const PARTS = [['head', '頭部装備', '帽子・ティアラ'], ['staff', '杖', '魔導杖'], ['dress', 'ドレス', 'ケープ＆ドレス'], ['boots', '靴', 'ブーツ']];
   const TIERS = [['leather', '革', 'Leather', '#b9824a'], ['bronze', '銅', 'Bronze', '#cd7f32'], ['iron', '鉄', 'Iron', '#aab4c4'], ['gold', 'ゴールド', 'Gold', '#ffd24a'], ['magic', '魔法のダイヤ', 'Magic Diamond', '#c7a6ff']];
   const Z = { body: 1, boots: 2, dress: 3, head: 4, staff: 5, eo: 6, ec: 7 };
   const BOX = { head: [35, 0, 30, 16], staff: [21, 10, 19, 62], dress: [31, 17, 43, 49], boots: [43, 84, 14, 16] };   // プレースホルダーの位置 [左,上,幅,高さ]%
-  const BASE = { body: 'base/01_body.png', outfit: 'base/02_outfit.png', eo: 'base/03_eyes_open.png', ec: 'base/04_eyes_closed.png' };
+  const BASE = { body: '01_body.png', outfit: '02_outfit.png', eo: '03_eyes_open.png', ec: '04_eyes_closed.png' };
   const MISS = {}, OKS = {};   // 画像の読み込み結果(404 / 成功)
   let S = load(), root = null;
 
@@ -23,12 +23,12 @@
   }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   const clamp = n => Math.min(5, Math.max(1, n));
-  const url = (k, lv) => `${CFG.root}equipment/${k}/lv${lv}_${TIERS[lv - 1][0]}.png`;
+  const url = (k, lv) => `${CFG.root}equip_${k}_lv${lv}_${TIERS[lv - 1][0]}.png`;
   const lvs = () => PARTS.map(([k]) => S.parts[k]);
   const batch = () => { const v = lvs(); return v.every(x => x === v[0]) ? v[0] : Math.max(...v); };
   const img = (src, cls, z, alt) => MISS[src] ? '' : `<img class="du-l ${cls}" src="${src}" alt="${alt}" style="z-index:${z}" onerror="DressUp._err('${src}')" onload="DressUp._ok('${src}')">`;
 
-  const lookUrl = lv => `${CFG.root}looks/lv${lv}_${TIERS[lv - 1][0]}.jpg`;
+  const lookUrl = lv => `${CFG.root}look_lv${lv}_${TIERS[lv - 1][0]}.jpg`;
   function lookStage() {   // 全身の進化画像(1枚絵)
     const lv = batch(), t = TIERS[lv - 1], u = lookUrl(lv);
     return `<div class="du-lookbox">${MISS[u] ? `<div class="du-lookph">Lv.${lv} ${t[1]} の全身画像が未配置です<br><small>${u}</small></div>` : `<img class="du-look" src="${u}" alt="Lv.${lv} ${t[1]}" onerror="DressUp._err('${u}')" onload="DressUp._ok('${u}')">`}</div><div class="du-cap">Lv.${lv} ${t[1]} <small>${t[2]}</small></div>`;

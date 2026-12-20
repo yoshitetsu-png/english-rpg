@@ -64,7 +64,7 @@ function stats() {
 const FORM_LV = [1, 4, 8, 12, 16];   // 衣装が進化するレベル
 const FORMS = [['leather', '革'], ['bronze', '銅'], ['iron', '鉄'], ['gold', 'ゴールド'], ['magic', '魔法のダイヤ']];
 const formOf = l => FORM_LV.filter(v => v <= l).length - 1;
-const heroImg = () => { const b = S.inv[S.eq.body]; return b && LK[b.id] ? `look_${b.id}.jpg` : `assets/hero/lv${formOf(S.lv) + 1}_${FORMS[formOf(S.lv)][0]}.jpg`; };
+const heroImg = () => { const b = S.inv[S.eq.body]; return b && LK[b.id] ? `look_${b.id}.jpg` : `hero_lv${formOf(S.lv) + 1}_${FORMS[formOf(S.lv)][0]}.jpg`; };
 const rew = st => { const m = st.rv ? .6 : 1; return { exp: Math.round((25 + st.g * 12) * (st.boss ? 2 : 1) * m * DM[S.diff]), gold: Math.round((20 + st.g * 14) * (st.boss ? 2.5 : 1) * m * DM[S.diff]) }; };
 const enemyOf = st => { const hp = Math.round((40 + st.g * 45) * (st.boss ? 1.8 : 1)); return { hp, mhp: hp, atk: Math.round((6 + st.g * 3) * (st.boss ? 1.3 : 1)), def: 1 + st.g * 2 }; };
 const rnd = a => a[Math.floor(Math.random() * a.length)];
