@@ -45,3 +45,10 @@ h1{font-size:2rem}h2{font-size:1.3rem}
 @keyframes glow{to{filter:drop-shadow(0 0 36px #ffd24a)}}
 .hb.sp{position:relative}.hb.sp::after{content:"✨";position:absolute;top:4%;right:22%;font-size:1.4rem;animation:fd 1.2s ease-in-out infinite alternate}
 .btn[style*="text-align:left"]{white-space:pre-line}
+.fx{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:8;animation:fxo 1s ease-out forwards}
+.fx svg{width:min(60vw,240px);filter:drop-shadow(0 0 14px currentColor)}
+.fx.o{color:#5fe0b0}.fx.x{color:#ff6b7d}
+.fx path,.fx circle{fill:none;stroke:currentColor;stroke-width:9;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:dr .45s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes fxo{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.05)}70%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+.hero{border-radius:10px}

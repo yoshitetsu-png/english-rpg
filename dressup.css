@@ -1,0 +1,30 @@
+/* 着せ替えコンポーネント専用。クラス名はすべて du- で始まり、既存のスタイルに影響しません */
+.du{--du-gold:var(--gold,#ffd86b);--du-edge:var(--edge,#c9a54a);--du-text:var(--text,#eef3ff);--du-dim:var(--dim,#9fb0dd);color:var(--du-text);display:flex;flex-direction:column;gap:10px}
+.du-stagewrap{width:100%;max-width:440px;margin:0 auto}
+.du-char{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:2px solid var(--du-edge);background:radial-gradient(circle at 50% 35%,#35509f,#0f1d4a 75%)}
+.du-char.du-set{box-shadow:0 0 22px var(--set),inset 0 0 26px rgba(255,255,255,.08)}
+.du-l{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.du-ph{position:absolute;display:grid;place-items:center;text-align:center;border:2px dashed var(--c);background:rgba(255,255,255,.12);background:color-mix(in srgb,var(--c) 24%,transparent);border-radius:10px;color:#fff;font-size:.72rem;line-height:1.3;pointer-events:none;text-shadow:0 1px 3px #000}
+.du-eo{animation:du-bo 6s infinite}
+.du-ec{opacity:0;animation:du-bc 6s infinite}
+@keyframes du-bo{0%,58%{opacity:1}59%,61%{opacity:0}62%,87%{opacity:1}88.5%,90%{opacity:0}91.5%,100%{opacity:1}}
+@keyframes du-bc{0%,58%{opacity:0}59%,61%{opacity:1}62%,87%{opacity:0}88.5%,90%{opacity:1}91.5%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.du-eo,.du-ec{animation:none}.du-ec{opacity:0}}
+.du-sum{text-align:center;font-size:.9rem}.du-ok{color:#5fe0b0}.du-warn{color:#ffb86b}
+.du-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.du-seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.du-btn{font:inherit;color:#fff;background:linear-gradient(#2f66d0,#1b3f95);border:2px solid var(--du-edge);border-radius:10px;padding:8px 4px;min-height:44px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.du-btn small{font-size:.65rem;opacity:.85}
+.du-btn.on{background:linear-gradient(#ffe38a,#d9a62e);color:#2a1d00;font-weight:700}
+.du-btn:disabled{opacity:.45;cursor:default}
+.du-parts{display:grid;gap:8px}
+.du-parts label{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:8px}
+.du-parts span small{display:block;color:var(--du-dim);font-size:.7rem}
+.du-parts select{font:inherit;color:#fff;background:#0f1d4a;border:2px solid var(--du-edge);border-radius:8px;padding:8px;min-height:44px;width:100%}
+.du-chk{font-size:.85rem;color:var(--du-dim)}
+.du-status{font-size:.75rem;color:var(--du-dim);text-align:center}
+.du-seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.du-lookbox{display:grid;place-items:center;border:2px solid var(--du-edge);border-radius:14px;background:#0f1d4a;padding:8px;max-width:440px;margin:0 auto;width:100%}
+.du-look{display:block;max-width:100%;max-height:66vh;width:auto;height:auto;border-radius:8px}
+.du-lookph{padding:60px 12px;text-align:center;color:var(--du-dim);border:2px dashed var(--du-edge);border-radius:10px;width:100%}
+.du-cap{text-align:center;color:var(--du-gold);font-weight:700}.du-cap small{color:var(--du-dim);font-weight:400}
